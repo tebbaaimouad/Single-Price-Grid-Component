@@ -1,0 +1,140 @@
+:root {
+  --teal-500: hsl(179, 62%, 43%);
+  --teal-400: hsla(179, 62%, 43%, 0.863);
+  --green-400: hsl(71, 73%, 54%);
+  --teal-100: hsl(204, 43%, 93%);
+  --gray-500: hsl(218, 22%, 67%);
+
+  --font-family: "Karla", sans-serif;
+  --fs: 1rem;
+  --fw-400: 400;
+  --fw-700: 700;
+}
+
+html {
+  box-sizing: border-box;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--fs);
+  font-weight: var(--fw-400);
+  background-color: var(--teal-100);
+}
+.main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+.cards {
+  width: 100%;
+  max-width: 43.75rem;
+  background-color: white;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  display: grid;
+}
+.card {
+  display: grid;
+  gap: 1.2rem;
+  padding: 1.5rem;
+  color: var(--teal-100);
+}
+.card__title {
+  font-weight: var(--fw-700);
+  font-size: 1.35rem;
+}
+.card__subtitle {
+  color: var(--green-400);
+}
+
+.card__button {
+  background-color: var(--green-400);
+  color: white;
+  font-weight: var(--fw-700);
+  text-decoration: none;
+  text-align: center;
+  padding-block: 0.8rem;
+  border-radius: 0.2rem;
+  box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.281);
+  margin-top: 1rem;
+}
+
+.card__button:hover {
+  background-color: hsl(71, 83%, 55%);
+}
+.card__button:active {
+  transform: translateY(2px);
+}
+
+.card__button:focus-visible {
+  outline: 3px solid var(--green-400);
+  outline-offset: 3px;
+}
+
+.card--info .card__information {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.card--info .card__title {
+  color: var(--teal-500);
+}
+
+.card--subscription {
+  background-color: var(--teal-500);
+  color: var(--teal-100);
+}
+.card__pricing {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.card__pricing-amount {
+  font-weight: var(--fw-700);
+  font-size: 2rem;
+  color: white;
+}
+.card__pricing-period {
+  opacity: 0.5;
+  font-weight: var(--fw-400);
+}
+.card--whyus {
+  background-color: var(--teal-400);
+}
+.card__list {
+  list-style: none;
+  color: var(--teal-100);
+  opacity: 0.7;
+}
+.card__list > * + * {
+  margin-top: 0.2rem;
+}
+
+@media (min-width: 40.625rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card {
+    padding: 2.5rem;
+  }
+  .card--info {
+    grid-column: span 2;
+  }
+
+  h1.card__title {
+    font-size: 1.5rem;
+  }
+  .card--info .card__information {
+    font-size: 1rem;
+  }
+}
